@@ -1,22 +1,23 @@
 class Solution {
-    int[] dp;
-
     public int climbStairs(int n) {
-        dp = new int[n + 1];
-        return solve(n);
-    }
-
-    public int solve(int n) {
-        if (n <= 2) {
-            return n;
+        if (n <= 1) {
+            return 1;
         }
 
-        if (dp[n] != 0) {
-            return dp[n];
-        }
+        int[] dp = new int[n + 1];
+        dp[0] = 1;
+        dp[1] = 1;
 
-        dp[n] = solve(n - 1) + solve(n - 2);
+        for (int i = 2; i <= n; i++) {
+            // Make sure these use dp[...], NOT climbStairs(...)
+            dp[i] = dp[i - 1] + dp[i - 2];
+        }
 
         return dp[n];
     }
 }
+
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna
